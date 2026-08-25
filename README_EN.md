@@ -4,7 +4,6 @@ English | [简体中文](./README.md)
 
 An **AI Agent skill for storyboard creation**: given a one-paragraph story synopsis, the agent runs a full pipeline — story understanding → style anchoring → storyboard panels → video generation — with a user confirmation gate at each stage, cross-shot style/character consistency, and per-shot local retries.
 
-Inspired by the storyboard capability of Xiaoyunque (Seedance 2.5) and the multi-agent orchestration architecture of MiniMax Design. Works as a pluggable skill in TRAE / OpenCode / MiniMax Design style environments.
 
 ## Key Features
 
@@ -44,32 +43,6 @@ storyboard-canvas/
 └── LICENSE               # MIT
 ```
 
-## Installation
-
-### TRAE
-
-Place `SKILL.md` inside your workspace skill directory (create it if missing):
-
-```
-<your-workspace>/.trae/skills/storyboard-canvas/SKILL.md
-```
-
-```bash
-git clone https://github.com/zyipeng/storyboard-canvas.git
-mkdir -p .trae/skills
-cp -r storyboard-canvas/. .trae/skills/storyboard-canvas/
-```
-
-Once installed, just say something like "make a storyboard for this story" in a chat.
-
-### Multi-agent environments (MiniMax Design / OpenCode topology)
-
-1. Put `SKILL.md` under `skills/storyboard-canvas/`
-2. `dispatch-contract.md` defines the dispatch contract for orchestrator/planner/executor:
-   - planner owns the shot table and all prompt authoring
-   - executor is stateless, one stage per dispatch, prompts dispatched as-is
-   - orchestrator exclusively owns runtime state and gate transitions
-
 ## Example
 
 ```
@@ -88,15 +61,6 @@ Agent (Stage 4): after confirmation generates video in 3 segments
                 (panels as refs, timestamped prompts), then merges and delivers
 ```
 
-## Design Rationale
-
-| Decision | Source |
-|---|---|
-| Style image as a standalone gate | LTX Studio "budget is protected at shot breakdown"; style is a global decision, so failure cost must move upfront |
-| Asset anchors reused across shots | LTX Elements / asset libraries in similar products / Xiaoyunque character reference mechanism |
-| Timestamped shot structure | Seedance 2.5 official manual: per-second shot writing, contiguous ranges, density warnings |
-| 3-tier feedback classification | MiniMax Design's stage_patch / replan / new plan change topology |
-| Confirmed board is locked | MiniMax Design's model-lock / source-approval lock philosophy |
 
 ## License
 
